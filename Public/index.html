@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Betting Site Demo</title>
+  <style>
+    body { font-family: Arial; background: #111; color: white; padding: 20px; }
+    h1 { text-align: center; }
+    .balance { margin-bottom: 20px; }
+    .match { border: 1px solid #444; padding: 10px; margin-bottom: 10px; }
+    button { margin-right: 10px; }
+  </style>
+</head>
+<body>
+
+<h1>⚽ Betting Site Demo</h1>
+<div class="balance">Balance: $<span id="balance">1000</span></div>
+
+<div class="match">
+  <h3>Barca vs Atalanta</h3>
+  <button onclick="placeBet('Barca', 1.8)">Bet $100 on Barca</button>
+  <button onclick="placeBet('Atalanta', 2.1)">Bet $100 on Atalanta</button>
+</div>
+
+<script>
+  let balance = 1000;
+  let currentBet = null;
+
+  function updateBalance() {
+    document.getElementById("balance").textContent = balance;
+  }
+
+  function placeBet(team, odds) {
+    if (balance < 100) {
+      alert("Insufficient balance");
+      return;
+    }
+    balance -= 100;
+    currentBet = { team, odds };
+    updateBalance();
+    alert("Bet placed on " + team);
+  }
+
+  function resolveMatch(winner) {
+    if (!currentBet) {
+      alert("No active bet");
+      return;
+    }
+    if (currentBet.team === winner) {
+      balance += Math.floor(100 * currentBet.odds);
+      alert("You won! New balance: $" + balance);
+    } else {
+      alert("You lost!");
+    }
+    currentBet = null;
+    updateBalance();
+  }
+</script>
+
+</body>
+</html>
